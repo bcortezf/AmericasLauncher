@@ -2609,7 +2609,7 @@
                                     </Grid.ColumnDefinitions>
                                     <TextBlock Text="Server" Style="{StaticResource SettingsGroupLabel}"/>
                                     <TextBlock Grid.Column="1" Text="Players" Style="{StaticResource SettingsGroupLabel}"/>
-                                    <TextBlock Grid.Column="2" Text="Version" Style="{StaticResource SettingsGroupLabel}"/>
+                                    <TextBlock Grid.Column="2" Text="Server version" Style="{StaticResource SettingsGroupLabel}"/>
                                 </Grid>
                             </Border>
                             <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
