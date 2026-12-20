@@ -2562,7 +2562,7 @@
                         <Border x:Name="ServersInstallNotice" Style="{StaticResource SubPageCard}" Padding="22,18,22,18" Visibility="Collapsed">
                             <DockPanel>
                                 <Button DockPanel.Dock="Right" Style="{StaticResource CompactPrimaryButton}" Content="Install VI:MP" VerticalAlignment="Center" Margin="16,0,0,0" Click="ServersInstall_Click"/>
-                                <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.Vimp}" Margin="0,0,16,0"><TextBlock Text="&#xE774;" Style="{StaticResource ModTileGlyph}"/></Border>
+                                <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.Vimp}" Margin="0,0,16,0"/>
                                 <StackPanel VerticalAlignment="Center">
                                     <TextBlock Text="Install VI:MP to join these servers" FontSize="{StaticResource Type.BodyStrong}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextWrapping="Wrap"/>
                                     <TextBlock Text="VI:MP is the multiplayer mod these servers run. Install it once for a runner on the Mods page, then Join starts that runner's game on the server you pick." FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Secondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
@@ -3596,7 +3596,7 @@
                                             <Border DockPanel.Dock="Right" Tag="new:vimp" Background="{DynamicResource Badge.InfoSurface}" CornerRadius="4" Padding="6,1" Margin="8,0,0,0" VerticalAlignment="Center">
                                                 <TextBlock Text="New" FontSize="{StaticResource Type.Caption}" FontWeight="SemiBold" Foreground="{DynamicResource Badge.InfoText}"/>
                                             </Border>
-                                            <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.Vimp}"><TextBlock Text="&#xE774;" Style="{StaticResource ModTileGlyph}"/></Border>
+                                            <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Background="{StaticResource Mod.Vimp}"/>
                                             <StackPanel VerticalAlignment="Center">
                                                 <TextBlock Text="VI:MP" FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Heading}" TextTrimming="CharacterEllipsis"/>
                                                 <TextBlock Text="{Binding Text, ElementName=VimpRunnersText}" FontSize="{StaticResource Type.Small}" Foreground="{DynamicResource Text.Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
@@ -4048,7 +4048,7 @@
                                                 <DockPanel>
                                                     <Button DockPanel.Dock="Right" x:Name="VimpInstallButton" Style="{StaticResource CompactPrimaryButton}" Content="Install ▾" ContentTemplate="{StaticResource MenuLabelContent}"
                                                         Height="40" MinWidth="132" Margin="16,0,0,0" VerticalAlignment="Center" Click="VimpInstallMenu_Click"/>
-                                                    <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Width="56" Height="56" CornerRadius="14" Margin="0,0,16,0" Background="{StaticResource Mod.Vimp}"><TextBlock Text="&#xE774;" Style="{StaticResource ModTileGlyph}" FontSize="24"/></Border>
+                                                    <Border DockPanel.Dock="Left" Style="{StaticResource ModTile}" Width="56" Height="56" CornerRadius="14" Margin="0,0,16,0" Background="{StaticResource Mod.Vimp}"/>
                                                     <StackPanel VerticalAlignment="Center">
                                                         <TextBlock Text="VI:MP" Style="{StaticResource PanelTitle}" TextWrapping="Wrap"/>
                                                         <TextBlock Text="Multiplayer" Style="{StaticResource StatLabel}" Margin="0,2,0,0"/>
