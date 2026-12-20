@@ -1515,7 +1515,7 @@ public partial class MainWindow : Window
     {
         UpdateTitleSection(sender as RadioButton);
         _ = Dispatcher.BeginInvoke(PlacePageConsoles);   // Darner's console: back on its page, or on Launch
-        if (LaunchView == null || ReleaseNotesView == null || PortStatusView == null || SettingsView == null || NvidiaView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null) return;
+        if (LaunchView == null || ReleaseNotesView == null || PortStatusView == null || SettingsView == null || NvidiaView == null || CnfView == null || HomeView == null || SaveView == null || ModsView == null || ServersView == null) return;
         FlushLaunchOptionsSave();   // an edit made just before leaving Settings is saved
         HomeView.Visibility = HomeNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (HomeNavButton.IsChecked == true) UpdateOneClickState();
@@ -1538,6 +1538,8 @@ public partial class MainWindow : Window
         if (CnfNavButton.IsChecked != true) SetVodkaOnCnf(false);   // leaving the page puts the Launch panel back
         if (CnfNavButton.IsChecked == true && !EnsureCnfShown()) { UpdateCnfState(); LoadCnfSettings(); }
         PortStatusView.Visibility = PortStatusNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        ServersView.Visibility = ServersNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (ServersNavButton.IsChecked == true) _ = OpenServersPageAsync();
         SettingsView.Visibility = SettingsNavButton.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         if (Localizer.Translating) Localizer.ApplyAll();
 
