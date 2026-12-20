@@ -98,6 +98,12 @@ public partial class MainWindow
         VimpRunnersText.Text = installed.Count == 0
             ? "Not installed for any runner."
             : "Installed for: " + string.Join(", ", installed.Select(row => row.Runner.Name));
+
+        // Servers (menu and the mod's button) is only there once VI:MP is installed for a runner: without it, Join has
+        // nothing to start. Leaving its page when the last one is deleted goes to Mods, where VI:MP is.
+        var ready = installed.Count > 0 && VimpExe() != null;
+        ServersNavButton.Visibility = VimpServersButton.Visibility = ready ? Visibility.Visible : Visibility.Collapsed;
+        if (!ready && ServersNavButton.IsChecked == true) ShowVimpMod();
         RefreshVimpServersRunners();
     }
 

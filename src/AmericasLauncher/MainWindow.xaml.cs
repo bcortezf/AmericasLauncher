@@ -161,6 +161,8 @@ public partial class MainWindow : Window
         Loaded += (_, _) => UpdateTitleSection(HomeNavButton);
         Loaded += (_, _) => UpdatePlayTimeViews();
         Loaded += (_, _) => StartSaveBackupTimers();
+        Loaded += (_, _) => RefreshVimpState();   // Servers shows only once VI:MP is installed (MainWindow.Vimp.cs)
+        Activated += (_, _) => RefreshVimpState();   // ...also when it was installed from VI:MP's own launcher meanwhile
         UpdateRunnerLegendAndButtons(Selected);
 
         InitNewTags();
