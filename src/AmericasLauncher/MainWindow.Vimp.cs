@@ -99,10 +99,13 @@ public partial class MainWindow
             ? "Not installed for any runner."
             : "Installed for: " + string.Join(", ", installed.Select(row => row.Runner.Name));
 
-        // The Servers tab (and the mod's Servers button) is only there once VI:MP is installed for a runner: without it,
-        // Join has nothing to start. When the last one is deleted while it is open, the Mods tab takes its place.
+        // "Servers for VI:MP" is always shown, so players see what the mod brings, but it opens (and the mod's Servers
+        // button shows) only once VI:MP is installed for a runner: without it, Join has nothing to start. When the last
+        // one is deleted while the tab is open, the Mods tab takes its place.
         var ready = installed.Count > 0 && VimpExe() != null;
-        ModsServersTab.Visibility = VimpServersButton.Visibility = ready ? Visibility.Visible : Visibility.Collapsed;
+        ModsServersTab.IsEnabled = ready;
+        ModsServersTab.ToolTip = ready ? null : "Install VI:MP from the Mods tab to see its servers and join them.";
+        VimpServersButton.Visibility = ready ? Visibility.Visible : Visibility.Collapsed;
         if (!ready && ModsServersTab.IsChecked == true) ModsInstallerTab.IsChecked = true;
         VimpHowText.Text = ready
             ? "Pick a server in the Servers tab and press Join, or start the game and press F2 to choose one in the game."

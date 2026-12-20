@@ -2725,6 +2725,11 @@
                             <Setter TargetName="Line" Property="Background" Value="{DynamicResource Accent.Light}"/>
                             <Setter Property="Foreground" Value="{DynamicResource Text.Heading}"/>
                         </Trigger>
+                        <!-- A tab that is not available yet (Servers for VI:MP before VI:MP is installed): shown, dimmed -->
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.45"/>
+                            <Setter Property="Cursor" Value="Arrow"/>
+                        </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

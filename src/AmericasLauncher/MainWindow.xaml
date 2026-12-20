@@ -3270,7 +3270,9 @@
                                 <StackPanel Orientation="Horizontal">
                                     <RadioButton x:Name="ModsInstallerTab" GroupName="ModsTabs" Style="{StaticResource PageTab}" Content="Mods" IsChecked="True" Checked="ModsTab_Checked"/>
                                     <RadioButton x:Name="ModsFoldersTab" GroupName="ModsTabs" Style="{StaticResource PageTab}" Content="Folders" Checked="ModsTab_Checked"/>
-                                    <RadioButton x:Name="ModsServersTab" GroupName="ModsTabs" Style="{StaticResource PageTab}" Content="Servers" Visibility="Collapsed" Checked="ModsTab_Checked"/>
+                                    <!-- Always there so players see what VI:MP offers; it opens once VI:MP is installed for a runner (MainWindow.Vimp.cs) -->
+                                    <RadioButton x:Name="ModsServersTab" GroupName="ModsTabs" Style="{StaticResource PageTab}" Content="Servers for VI:MP" IsEnabled="False"
+                                                 ToolTipService.ShowOnDisabled="True" ToolTip="Install VI:MP from the Mods tab to see its servers and join them." Checked="ModsTab_Checked"/>
                                 </StackPanel>
                             </Border>
                         </StackPanel>
