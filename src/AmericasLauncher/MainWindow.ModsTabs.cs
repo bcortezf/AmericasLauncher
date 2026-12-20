@@ -3,14 +3,16 @@ using System.Windows;
 
 namespace AmericasLauncher;
 
-// The Mods page: its two tabs, and the list of mods beside the one that is shown.
+// The Mods page: its tabs (Mods, Folders, and Servers once VI:MP is installed), and the list of mods beside the one that is shown.
 public partial class MainWindow
 {
     private void ModsTab_Checked(object sender, RoutedEventArgs e)
     {
-        if (ModsInstallerPanel == null || ModsFoldersPanel == null) return;   // still loading
+        if (ModsInstallerPanel == null || ModsFoldersPanel == null || ModsServersPanel == null) return;   // still loading
         ModsInstallerPanel.Visibility = ModsInstallerTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
         ModsFoldersPanel.Visibility = ModsFoldersTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        ModsServersPanel.Visibility = ModsServersTab.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (ModsServersTab.IsChecked == true && ReferenceEquals(sender, ModsServersTab)) _ = OpenServersPageAsync();
         if (Services.Localizer.Translating) Services.Localizer.ApplyAll();
     }
 

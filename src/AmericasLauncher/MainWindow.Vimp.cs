@@ -15,7 +15,7 @@ namespace AmericasLauncher;
 /// its own, vimp.exe, with the game's client beside it. Install puts vimp.exe in %LOCALAPPDATA%\AmericasLauncher\VI-MP
 /// (or uses the copy VI:MP's own installer put on this PC) and then runs <c>vimp install</c>, which copies the client
 /// into the runner's mods folder, where it stays. The game then starts offline and F2 picks a server in the game; the
-/// Servers page lists the public servers and Join runs <c>vimp play</c> on one. Updates and older versions go through
+/// Servers tab of Mods lists the public servers and Join runs <c>vimp play</c> on one. Updates and older versions go through
 /// vimp.exe's own updater (<c>vimp update</c>), which checks every file it installs against its SHA-256.
 /// </summary>
 public partial class MainWindow
@@ -99,14 +99,14 @@ public partial class MainWindow
             ? "Not installed for any runner."
             : "Installed for: " + string.Join(", ", installed.Select(row => row.Runner.Name));
 
-        // Servers (menu and the mod's button) is only there once VI:MP is installed for a runner: without it, Join has
-        // nothing to start. Leaving its page when the last one is deleted goes to Mods, where VI:MP is.
+        // The Servers tab (and the mod's Servers button) is only there once VI:MP is installed for a runner: without it,
+        // Join has nothing to start. When the last one is deleted while it is open, the Mods tab takes its place.
         var ready = installed.Count > 0 && VimpExe() != null;
-        ServersNavButton.Visibility = VimpServersButton.Visibility = ready ? Visibility.Visible : Visibility.Collapsed;
-        if (!ready && ServersNavButton.IsChecked == true) ShowVimpMod();
+        ModsServersTab.Visibility = VimpServersButton.Visibility = ready ? Visibility.Visible : Visibility.Collapsed;
+        if (!ready && ModsServersTab.IsChecked == true) ModsInstallerTab.IsChecked = true;
         VimpHowText.Text = ready
-            ? "Pick a server on the Servers page and press Join, or start the game and press F2 to choose one in the game."
-            : "Install it for a runner, then pick a server on the Servers page and press Join, or start the game and press F2.";
+            ? "Pick a server in the Servers tab and press Join, or start the game and press F2 to choose one in the game."
+            : "Install it for a runner, then pick a server in the Servers tab and press Join, or start the game and press F2.";
         RefreshVimpServersRunners();
     }
 
@@ -119,7 +119,7 @@ public partial class MainWindow
     private void VimpHost_Click(object sender, RoutedEventArgs e) =>
         Process.Start(new ProcessStartInfo(VimpHostingGuide) { UseShellExecute = true });
 
-    private void VimpServers_Click(object sender, RoutedEventArgs e) => ServersNavButton.IsChecked = true;
+    private void VimpServers_Click(object sender, RoutedEventArgs e) => ModsServersTab.IsChecked = true;
 
     private void VimpInstallMenu_Click(object sender, RoutedEventArgs e)
     {
@@ -127,7 +127,7 @@ public partial class MainWindow
         VimpInstallMenu.IsOpen = !VimpInstallMenu.IsOpen;
     }
 
-    /// <summary>Opens the Mods page on VI:MP (from the Servers page, when it is not installed yet).</summary>
+    /// <summary>Opens the Mods page on VI:MP (from the Servers tab, when it is not installed for any runner).</summary>
     private void ShowVimpMod()
     {
         ModsNavButton.IsChecked = true;
@@ -288,7 +288,7 @@ public partial class MainWindow
         VimpStatusText.Text = $"Installing the client for {runner.Name}...";
         var (code, output) = await RunVimpAsync(exe, TimeSpan.FromMinutes(2), "install", "--larp", VimpProgram(runner, exeDir));
         VimpStatusText.Text = code == 0
-            ? $"Installed for {runner.Name}. Join a server from the Servers page, or start the game and press F2."
+            ? $"Installed for {runner.Name}. Join a server from the Servers tab, or start the game and press F2."
             : "Install failed: " + LastLines(output, 2);
     }
 

@@ -27,14 +27,14 @@ public sealed class VimpServerRow
     public Visibility LockedVisibility => Locked ? Visibility.Visible : Visibility.Collapsed;
 }
 
-/// <summary>A runner VI:MP is installed for, as the Servers page offers it.</summary>
+/// <summary>A runner VI:MP is installed for, as the Servers tab offers it.</summary>
 public sealed record VimpPlayTarget(string Name, string Program)
 {
     public override string ToString() => Name;
 }
 
 /// <summary>
-/// Servers page: the public VI:MP servers (masterlist.vimp.app, the list VI:MP's own window shows) and Join, which runs
+/// Mods > Servers (a tab shown once VI:MP is installed): the public VI:MP servers (masterlist.vimp.app, the list VI:MP's own window shows) and Join, which runs
 /// <c>vimp play host:port</c> for the runner picked in "Play on": vimp.exe starts that runner's game connected to the
 /// server. Joining needs VI:MP installed for that runner (Mods page); until it is, the page says so.
 /// </summary>
@@ -51,7 +51,7 @@ public partial class MainWindow
 
     private void ServersInstall_Click(object sender, RoutedEventArgs e) => ShowVimpMod();
 
-    /// <summary>Opening the page: the runners again (one may have been installed since) and a fresh list.</summary>
+    /// <summary>Opening the tab: the runners again (one may have been installed since) and a fresh list.</summary>
     private async Task OpenServersPageAsync()
     {
         RefreshVimpServersRunners();
