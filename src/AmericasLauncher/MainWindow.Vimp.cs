@@ -104,6 +104,9 @@ public partial class MainWindow
         var ready = installed.Count > 0 && VimpExe() != null;
         ServersNavButton.Visibility = VimpServersButton.Visibility = ready ? Visibility.Visible : Visibility.Collapsed;
         if (!ready && ServersNavButton.IsChecked == true) ShowVimpMod();
+        VimpHowText.Text = ready
+            ? "Pick a server on the Servers page and press Join, or start the game and press F2 to choose one in the game."
+            : "Install it for a runner, then pick a server on the Servers page and press Join, or start the game and press F2.";
         RefreshVimpServersRunners();
     }
 

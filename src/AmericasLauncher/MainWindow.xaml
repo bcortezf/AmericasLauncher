@@ -4062,7 +4062,7 @@
                                                         </StackPanel>
                                                     </Border>
                                                 </Popup>
-                                                <TextBlock Text="Pick a server on the Servers page and press Join, or start the game and press F2 to choose one in the game." FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Margin="0,14,0,0"/>
+                                                <TextBlock x:Name="VimpHowText" Text="Install it for a runner, then pick a server on the Servers page and press Join, or start the game and press F2." FontSize="{StaticResource Type.Body}" FontWeight="SemiBold" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Margin="0,14,0,0"/>
                                                 <Border Background="{DynamicResource Surface.Inset}" CornerRadius="12" Padding="16,14" Margin="0,18,0,0">
                                                     <StackPanel>
                                                         <TextBlock x:Name="VimpRunnersText" FontSize="{StaticResource Type.Body}" Foreground="{DynamicResource Text.Body}" TextWrapping="Wrap" Text="Not installed for any runner."/>
